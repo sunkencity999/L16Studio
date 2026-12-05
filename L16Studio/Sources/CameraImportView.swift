@@ -65,6 +65,11 @@ struct CameraImportView: View {
                 if let progress {
                     ProgressView().controlSize(.small)
                     Text(progress).font(.callout).foregroundStyle(.secondary)
+                } else if !files.isEmpty {
+                    Button(chosen.isEmpty ? "Select All" : "Select None") {
+                        chosen = chosen.isEmpty ? Set(files.filter { !alreadyHave($0) }.map(\.id)) : []
+                    }
+                    .disabled(isImporting)
                 }
                 Spacer()
                 Button("Close") { dismiss() }
